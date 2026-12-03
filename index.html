@@ -177,13 +177,45 @@ body:not(.dark) .filters button[aria-pressed="true"] { color:#fff; }
 @media(max-width:800px) { .project-grid:not(.is-filtered) .project:first-child { display:flex; } }
 @media(max-width:650px) { .project-grid:not(.is-filtered) .project:first-child { grid-column:auto; } .hero-facts { gap:15px 20px; margin-top:22px; } .hero-facts strong { font-size:22px; } .hero-facts span { font-size:11px; } .nav .theme span { display:none; } .theme { width:38px; padding:6px; } .menu-toggle { padding:7px 9px; } .project-toolbar { gap:9px; } .filters { gap:6px; } .filters button { font-size:12px; padding:7px 9px; } .project-count { font-size:12px; } .project:first-child .project-figure { padding-top:11px; } }
 @media(prefers-reduced-motion:reduce) { .project { transition:none; } }
+
+/* Portfolio 2.0: uniform project cards and developer terminal */
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.project-grid .project,.project-grid:not(.is-filtered) .project:first-child{display:flex;flex-direction:column;grid-column:auto;align-items:stretch;width:100%;min-width:0}
+.project-grid .project[hidden]{display:none!important}
+.project-grid .project .project-figure{position:static;padding:14px 14px 0}
+.project-grid .preview{aspect-ratio:4/3;background:#101b30;display:grid;place-items:center}
+.project-grid .preview img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.project-grid figcaption{min-height:36px;margin:0;padding:8px 3px 4px;line-height:1.45}
+.project-grid .project-info{flex:1;padding:22px 26px 26px;min-width:0}
+.project-grid .project-info h3{min-height:2.6em;margin-bottom:4px}
+.project-grid .project-info>.project-kind{margin-bottom:10px}
+.project-grid .project-info>p:not(.status):not(.project-kind){min-height:7.1em}
+.project-grid .project-info>.tags{min-height:62px;align-content:flex-start}
+.project-grid .project-details{flex:1;align-content:start}
+.project-grid .project-actions{margin-top:auto;min-height:40px}
+.project-grid:not(.is-filtered) .project:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}
+.terminal-panel{padding:0;overflow:hidden;background:#101926;color:#dbe9fc;border-color:#34475d}
+.terminal-bar{display:flex;align-items:center;gap:9px;padding:13px 20px;background:#1c2b40;font-size:13px;font-weight:650;color:#dbe9fc}
+.terminal-dot{width:9px;height:9px;border-radius:50%;background:#83baff;display:inline-block}
+.terminal-body{padding:20px;min-width:0;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.terminal-output{margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;color:#dbe9fc}
+.terminal-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.terminal-form label{color:#8ed6ae;font-weight:700}
+.terminal-form input{flex:1;min-width:100px;padding:10px 12px;border:1px solid #40536b;border-radius:8px;background:#162337;color:#fff;font:inherit}
+.terminal-form button,.terminal-shortcuts button{background:#243951;border:1px solid #4a6785;color:#e4efff;border-radius:8px;font:inherit;padding:8px 12px}
+.terminal-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.terminal-shortcuts button:hover,.terminal-form button:hover{background:#34516e}
+.project.reveal-ready{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease,border-color .15s}
+.project.reveal-ready.reveal-visible{opacity:1;transform:none}
+@media(max-width:650px){.project-grid{grid-template-columns:1fr;gap:16px}.project-grid:not(.is-filtered) .project:last-child:nth-child(odd){grid-column:auto;width:100%}.project-grid .project-info{padding:19px 20px 22px}.project-grid .project-info h3,.project-grid .project-info>p:not(.status):not(.project-kind),.project-grid .project-info>.tags{min-height:0}.project-grid figcaption{min-height:0}.terminal-body{padding:15px}}
+@media(prefers-reduced-motion:reduce){.project.reveal-ready{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <header id="top">
 <div class="container nav">
 <a class="brand" href="#home"><span aria-hidden="true" class="brand-mark">ДД</span><span>Дмитрий Дмитриев</span></a>
-<nav aria-label="Основная навигация" id="site-nav"><a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#path">Мой путь</a><a href="#goals">Цели</a><a href="#links">Ссылки</a></nav>
+<nav aria-label="Основная навигация" id="site-nav"><a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#path">Мой путь</a><a href="#goals">Цели</a><a href="#terminal">Терминал</a><a href="#links">Ссылки</a></nav>
 <button aria-pressed="false" class="theme" id="theme-button" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5 9 9 0 1 0 20.5 14.2Z"></path></svg><span id="theme-label">Тёмная тема</span></button><button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button"><span aria-hidden="true">☰</span> <span>Меню</span></button>
 </div>
 <div aria-hidden="true" class="reading-progress"><div id="reading-progress"></div></div></header><a class="skip-link" href="#home">Перейти к содержанию</a><main class="container" id="home"><section aria-labelledby="hero-title" class="hero">
@@ -263,6 +295,7 @@ body:not(.dark) .filters button[aria-pressed="true"] { color:#fff; }
 <section class="section" id="links"><div class="section-head"><p class="eyebrow">07 / Портфолио</p><h2>Мои ссылки</h2><p class="sub">Профессиональные ресурсы и открытые проекты.</p></div><div class="links-grid"><a class="panel link-card" href="https://github.com/Dmitriev8822" rel="noopener noreferrer" target="_blank"><span class="link-title">GitHub ↗</span><span>github.com/Dmitriev8822</span></a><a class="panel link-card" href="https://prog26.ru/" rel="noopener noreferrer" target="_blank"><span class="link-title">PROG26 ↗</span><span>prog26.ru</span></a><a class="panel link-card" href="https://github.com/Dmitriev8822/RAGFlow_API" rel="noopener noreferrer" target="_blank"><span class="link-title">RAGFlow API ↗</span><span>Открытый репозиторий</span></a></div></section>
 
 
+<section class="section" id="terminal"><div class="section-head"><p class="eyebrow">08 / Developer Terminal</p><h2>Интерактивная консоль</h2><p class="sub">Введите команду или выберите её ниже, чтобы узнать больше обо мне и моих проектах.</p></div><div class="panel terminal-panel"><div class="terminal-bar"><span class="terminal-dot" aria-hidden="true"></span> dmitriev@portfolio:~</div><div class="terminal-body"><pre class="terminal-output" id="terminal-output" aria-live="polite">Добро пожаловать! Введите help для списка команд.</pre><form class="terminal-form" id="terminal-form"><label for="terminal-input">$</label><input id="terminal-input" type="text" placeholder="help" autocomplete="off" spellcheck="false" aria-label="Команда терминала"><button type="submit">Выполнить</button></form><div class="terminal-shortcuts" aria-label="Быстрые команды"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="skills">skills</button><button type="button" data-command="projects">projects</button><button type="button" data-command="goals">goals</button><button type="button" data-command="clear">clear</button></div></div></div></section>
 </main><footer><div class="container footer-row"><span>© <span id="year">2026</span> Дмитрий Дмитриев · Портфолио</span><a href="#home">Наверх ↑</a></div></footer>
 <dialog aria-describedby="dialog-caption" aria-labelledby="dialog-title" id="image-dialog"><div class="dialog-head"><h3 id="dialog-title">Проект</h3><button class="btn secondary" id="close-dialog" type="button">Закрыть</button></div><p class="dialog-caption" id="dialog-caption"></p><img alt="" id="dialog-image"/></dialog>
 <script>
@@ -320,7 +353,7 @@ function updateScroll() {
   let active = '';
   const offset = document.querySelector('header').offsetHeight + 40;
   sections.forEach(section => { if (section.getBoundingClientRect().top <= offset) active = '#' + section.id; });
-  if (height > 0 && window.scrollY >= height - 4) active = '#links';
+  if (height > 0 && window.scrollY >= height - 4) active = '#terminal';
   navLinks.forEach(link => { if (link.hash === active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
 }
 window.addEventListener('scroll', updateScroll, {passive:true});
@@ -355,7 +388,9 @@ document.querySelector('.source-download').addEventListener('click', () => {
   copy.querySelector('#menu-toggle').setAttribute('aria-expanded', 'false');
   copy.querySelector('#project-toolbar').hidden = true;
   copy.querySelector('#project-grid').classList.remove('is-filtered');
-  copy.querySelectorAll('.project').forEach(card => card.hidden = false);
+  copy.querySelectorAll('.project').forEach(card => {card.hidden=false;card.classList.remove('reveal-ready','reveal-visible');});
+  copy.querySelector('#terminal-output').textContent='Добро пожаловать! Введите help для списка команд.';
+  copy.querySelector('#terminal-input').value='';
   copy.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
   copy.querySelector('#project-count').textContent = '5 из 5 проектов';
   copy.querySelector('#theme-button').setAttribute('aria-pressed', 'false');
@@ -367,4 +402,24 @@ document.querySelector('.source-download').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 });
+
+// 7. Developer Terminal: локальные команды, без выполнения произвольного кода.
+const terminalOutput=document.getElementById('terminal-output');
+const terminalInput=document.getElementById('terminal-input');
+const commands={
+ help:()=> 'help — команды\nabout — обо мне\nskills — технологии\nprojects — проекты\ngoals — цели\nclear — очистить экран',
+ about:()=> 'Дмитрий Дмитриев — системный администратор, разработчик и студент СтГАУ. Интересы: автоматизация, веб-разработка и AI.',
+ skills:()=> [...document.querySelectorAll('#skills .skill-card')].map(card=>card.querySelector('h3').textContent+': '+[...card.querySelectorAll('.tag')].map(t=>t.textContent).join(', ')).join('\n'),
+ projects:()=> cards.map((card,i)=>(i+1)+'. '+card.querySelector('h3').textContent+' — '+card.querySelector('.project-kind').textContent).join('\n'),
+ goals:()=> [...document.querySelectorAll('#goals .goal h3')].map(el=>el.textContent).join('\n')
+};
+function runCommand(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;if(cmd==='clear'){terminalOutput.textContent='';return;}const answer=Object.hasOwn(commands,cmd)?commands[cmd]():'Неизвестная команда. Введите help.';terminalOutput.textContent+=(terminalOutput.textContent?'\n\n':'')+'$ '+cmd+'\n'+answer;terminalOutput.scrollTop=terminalOutput.scrollHeight;}
+document.getElementById('terminal-form').addEventListener('submit',e=>{e.preventDefault();runCommand(terminalInput.value);terminalInput.value='';});
+document.querySelectorAll('[data-command]').forEach(button=>button.addEventListener('click',()=>runCommand(button.dataset.command)));
+// 8. Анимация появления карточек, с учётом настроек доступности.
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-visible');observer.unobserve(entry.target);}}),{threshold:.08});
+ cards.forEach(card=>{card.classList.add('reveal-ready');observer.observe(card);});
+}
+
 </script></body></html>
